@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Registrar Movimentação</h2>
+  <form method="post" class="grid-form">
+    <select name="produto_id" required>
+      <option value="">Produto</option>
+      {% for produto in produtos %}<option value="{{ produto.id }}">{{ produto.nome }} - atual: {{ produto.quantidade }}</option>{% endfor %}
+    </select>
+    <select name="tipo" required>
+      <option value="entrada">Entrada</option>
+      <option value="saida">Saída</option>
+    </select>
+    <input name="quantidade" type="number" min="1" placeholder="Quantidade" required>
+    <input name="observacao" placeholder="Observação">
+    <button type="submit">Registrar</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Histórico</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Observação</th><th>Data</th></tr></thead>
+    <tbody>
+      {% for mov in movimentacoes %}
+      {% set produto = produtos | selectattr('id', 'equalto', mov.produto_id) | first %}
+      <tr><td>{{ mov.id }}</td><td>{{ produto.nome if produto else mov.produto_id }}</td><td>{{ mov.tipo }}</td><td>{{ mov.quantidade }}</td><td>{{ mov.observacao or '-' }}</td><td>{{ mov.criada_em }}</td></tr>
+      {% else %}
+      <tr><td colspan="6">Nenhuma movimentação registrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

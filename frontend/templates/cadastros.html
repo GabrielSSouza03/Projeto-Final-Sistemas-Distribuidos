@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="duas-colunas">
+  <section class="panel">
+    <h2>Categorias</h2>
+    <form method="post" class="stack">
+      <input type="hidden" name="tipo" value="categoria">
+      <input name="nome" placeholder="Nome da categoria" required>
+      <input name="descricao" placeholder="Descrição">
+      <button type="submit">Adicionar Categoria</button>
+    </form>
+    <ul>
+      {% for categoria in categorias %}
+      <li>{{ categoria.nome }} <form method="post" action="{{ url_for('excluir_categoria', categoria_id=categoria.id) }}"><button class="danger">Excluir</button></form></li>
+      {% else %}<li>Nenhuma categoria.</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Fornecedores</h2>
+    <form method="post" class="stack">
+      <input type="hidden" name="tipo" value="fornecedor">
+      <input name="nome" placeholder="Nome do fornecedor" required>
+      <input name="email" placeholder="E-mail">
+      <input name="telefone" placeholder="Telefone">
+      <button type="submit">Adicionar Fornecedor</button>
+    </form>
+    <ul>
+      {% for fornecedor in fornecedores %}
+      <li>{{ fornecedor.nome }} <form method="post" action="{{ url_for('excluir_fornecedor', fornecedor_id=fornecedor.id) }}"><button class="danger">Excluir</button></form></li>
+      {% else %}<li>Nenhum fornecedor.</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="cards">
+  <article><strong>{{ resumo.total_produtos }}</strong><span>Produtos</span></article>
+  <article><strong>{{ resumo.total_categorias }}</strong><span>Categorias</span></article>
+  <article><strong>{{ resumo.total_fornecedores }}</strong><span>Fornecedores</span></article>
+  <article><strong>{{ resumo.produtos_baixo_estoque }}</strong><span>Baixo estoque</span></article>
+</section>
+
+<section class="panel">
+  <h2>Produtos Em Estoque</h2>
+  <table>
+    <thead><tr><th>Produto</th><th>Categoria</th><th>Qtd.</th><th>Mínimo</th><th>Preço</th></tr></thead>
+    <tbody>
+      {% for produto in produtos %}
+      <tr class="{% if produto.quantidade <= produto.estoque_minimo %}baixo{% endif %}">
+        <td>{{ produto.nome }}</td>
+        <td>{{ produto.categoria.nome }}</td>
+        <td>{{ produto.quantidade }}</td>
+        <td>{{ produto.estoque_minimo }}</td>
+        <td>R$ {{ '%.2f'|format(produto.preco) }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">Nenhum produto cadastrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

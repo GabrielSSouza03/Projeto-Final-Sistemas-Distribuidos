@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Novo Produto</h2>
+  {% if categorias %}
+  <form method="post" class="grid-form">
+    <input name="nome" placeholder="Nome" required>
+    <input name="descricao" placeholder="Descrição">
+    <input name="preco" placeholder="Preço" type="number" min="0" step="0.01" required>
+    <input name="quantidade" placeholder="Quantidade" type="number" min="0" required>
+    <input name="estoque_minimo" placeholder="Estoque mínimo" type="number" min="0" required>
+    <select name="categoria_id" required>
+      <option value="">Categoria</option>
+      {% for categoria in categorias %}<option value="{{ categoria.id }}">{{ categoria.nome }}</option>{% endfor %}
+    </select>
+    <select name="fornecedor_ids" multiple>
+      {% for fornecedor in fornecedores %}<option value="{{ fornecedor.id }}">{{ fornecedor.nome }}</option>{% endfor %}
+    </select>
+    <button type="submit">Cadastrar</button>
+  </form>
+  {% else %}
+  <p class="alerta">Nenhuma categoria cadastrada. Crie uma categoria abaixo para poder cadastrar produtos.</p>
+  <form method="post" action="{{ url_for('criar_categoria_produtos') }}" class="stack">
+    <input name="nome" placeholder="Nome da categoria" required>
+    <input name="descricao" placeholder="Descrição">
+    <button type="submit">Criar categoria</button>
+  </form>
+  <p>Ou acesse <a href="{{ url_for('cadastros') }}">Categorias e Fornecedores</a>.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Produtos</h2>
+  {% for produto in produtos %}
+  <form method="post" action="{{ url_for('editar_produto', produto_id=produto.id) }}" class="linha-editavel">
+    <input name="nome" value="{{ produto.nome }}" required>
+    <input name="descricao" value="{{ produto.descricao or '' }}">
+    <input name="preco" value="{{ produto.preco }}" type="number" min="0" step="0.01" required>
+    <input name="quantidade" value="{{ produto.quantidade }}" type="number" min="0" required>
+    <input name="estoque_minimo" value="{{ produto.estoque_minimo }}" type="number" min="0" required>
+    <select name="categoria_id" required>
+      {% for categoria in categorias %}<option value="{{ categoria.id }}" {% if categoria.id == produto.categoria_id %}selected{% endif %}>{{ categoria.nome }}</option>{% endfor %}
+    </select>
+    <select name="fornecedor_ids" multiple>
+      {% set ids = produto.fornecedores | map(attribute='id') | list %}
+      {% for fornecedor in fornecedores %}<option value="{{ fornecedor.id }}" {% if fornecedor.id in ids %}selected{% endif %}>{{ fornecedor.nome }}</option>{% endfor %}
+    </select>
+    <button type="submit">Salvar</button>
+  </form>
+  <form method="post" action="{{ url_for('excluir_produto', produto_id=produto.id) }}">
+    <button class="danger" type="submit">Excluir {{ produto.nome }}</button>
+  </form>
+  {% else %}
+  <p>Nenhum produto cadastrado.</p>
+  {% endfor %}
+</section>
+{% endblock %}
